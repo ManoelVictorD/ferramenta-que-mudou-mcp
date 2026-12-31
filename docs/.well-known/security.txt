@@ -1,0 +1,5 @@
+Contact: https://github.com/ManoelVictorD/ferramenta-que-mudou-mcp/security/advisories/new
+Expires: 2027-06-19T00:00:00.000Z
+Preferred-Languages: pt, en
+Canonical: https://manoelvictord.github.io/ferramenta-que-mudou-mcp/.well-known/security.txt
+Policy: https://github.com/ManoelVictorD/ferramenta-que-mudou-mcp/blob/main/SECURITY.md

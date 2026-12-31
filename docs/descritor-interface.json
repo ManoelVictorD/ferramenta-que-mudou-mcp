@@ -1,0 +1,36 @@
+{
+ "nome": "ferramenta-que-mudou-mcp",
+ "tipo_interface": "mesa-de-conferencia-de-lista",
+ "secoes": [
+  "topo-tinta",
+  "conferencia-duas-listas",
+  "fichas-de-ferramenta",
+  "garantias-cartoes",
+  "como-usar",
+  "rodape"
+ ],
+ "header_nav": "cabecalho-horizontal-tinta-sem-menu",
+ "cards": {
+  "geometria": "mesa-retangular-fichas",
+  "raio": "6px",
+  "sombra": "curta-no-painel",
+  "colunas": 2
+ },
+ "tipografia": {
+  "display": "Georgia 700",
+  "corpo": "Verdana",
+  "escala": "1.2"
+ },
+ "espacamento": {
+  "ritmo": "24px",
+  "container": "1080px"
+ },
+ "grafico": "comparador-de-listas-com-selo",
+ "rolagem": "topo-tinta-painel-comparador-grade",
+ "cores": [
+  "#17201c",
+  "#eef2e4",
+  "#b7791f",
+  "#276749"
+ ]
+}

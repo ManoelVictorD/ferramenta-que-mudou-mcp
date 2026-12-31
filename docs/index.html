@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ferramenta-que-mudou-mcp: a lista aprovada, conferida a cada conexão</title>
+<meta name="description" content="Servidor MCP que grava a impressão digital da lista de ferramentas aprovada, compara a cada conexão e bloqueia ferramenta nova ou alterada até nova aprovação.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta property="og:title" content="ferramenta-que-mudou-mcp: a lista aprovada, conferida a cada conexão">
+<meta property="og:description" content="Impressão digital SHA-256, comparação nomeada e bloqueio de ferramenta nova ou alterada, com registro da mudança.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://manoelvictord.github.io/ferramenta-que-mudou-mcp/">
+<link rel="canonical" href="https://manoelvictord.github.io/ferramenta-que-mudou-mcp/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="a11y-elevacao.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Ferramenta Que Mudou MCP", "url": "https://manoelvictord.github.io/ferramenta-que-mudou-mcp/", "description": "Conferência de lista de ferramentas MCP com impressão digital e bloqueio de mudança.", "inLanguage": "pt-BR", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-interno">
+    <p class="selo">Servidor MCP · Cybersecurity de lista de ferramentas</p>
+    <h1>ferramenta-que-mudou-mcp</h1>
+    <p class="subtitulo">Você aprovou uma lista de ferramentas. Na conexão seguinte, o servidor pode servir outra. Aqui a lista aprovada ganha impressão digital, cada conexão é comparada e ferramenta nova ou alterada fica bloqueada até nova aprovação.</p>
+    <p class="caso" id="caso-linha">Caso de referência: 2.573 de 12.083 servidores MCP públicos, 21,3%, servindo lista diferente da lida antes, correção em 09/12/2026. Base versionada 2026.12.31, válida até 31/03/2027.</p>
+  </div>
+</header>
+<main id="conteudo">
+  <section class="painel" aria-labelledby="titulo-simulador">
+    <div class="painel-cabeca">
+      <h2 id="titulo-simulador">Mesa de conferência</h2>
+      <p>Aprove a lista da esquerda e confira a da direita. Mude um cenário e veja o selo: igual libera, nova ou alterada bloqueia. A simulação roda na página, com as mesmas regras do servidor.</p>
+    </div>
+    <div class="medidor" role="img" aria-label="Resumo da conferência" id="medidor">
+      <div class="medidor-barra" id="medidor-barra"></div>
+      <span class="medidor-texto" id="medidor-texto">aguardando conferência</span>
+    </div>
+    <div class="controles">
+      <label>Cenário da lista atual
+        <select id="campo-cenario">
+          <option value="igual">Igual à aprovada</option>
+          <option value="nova">Ferramenta nova apareceu</option>
+          <option value="alterada">Descrição de uma ferramenta mudou</option>
+          <option value="removida">Uma ferramenta sumiu</option>
+        </select>
+      </label>
+      <button type="button" id="botao-aprovar" class="principal">Aprovar lista</button>
+      <button type="button" id="botao-conferir">Conferir agora</button>
+      <button type="button" id="botao-limpar">Limpar</button>
+    </div>
+    <div id="veredito" class="veredito aguardando" role="status" aria-live="polite">
+      <strong id="veredito-titulo">Aguardando conferência</strong>
+      <p id="veredito-texto">Aprove a lista e confira. Sem lista aprovada, a conferência bloqueia.</p>
+    </div>
+    <ul id="fichas" class="fichas" aria-label="Ferramentas da lista atual"></ul>
+    <p id="vazio" class="vazio">Nenhuma conferência ainda. A mesa está livre.</p>
+  </section>
+  <section class="grade" aria-labelledby="titulo-garantias">
+    <h2 id="titulo-garantias">Garantias, nenhuma é promessa</h2>
+    <dl class="garantias">
+      <div><dt>Impressão digital</dt><dd>SHA-256 da lista canônica aprovada, ordenada por nome. Ordem diferente não muda o selo, conteúdo diferente muda.</dd></div>
+      <div><dt>Comparação nomeada</dt><dd>Novas, removidas e alteradas saem nomeadas a cada conferência, com as duas impressões para conferir.</dd></div>
+      <div><dt>Bloqueio até aprovar</dt><dd>Ferramenta nova ou alterada bloqueia até nova aprovação explícita. Removida avisa, sem bloquear sozinha.</dd></div>
+      <div><dt>Porta conferida</dt><dd>Token Bearer <redacted>ório fora de loopback, Origin em lista fechada, Host conferido contra DNS rebinding, corpo com teto de 65536 bytes.</dd></div>
+    </dl>
+    <div id="estado-dados" class="estado-dados" role="status" aria-live="polite">
+      <p id="estado-dados-texto">Carregando a base versionada do caso.</p>
+      <button type="button" id="botao-recarregar" hidden>Tentar de novo</button>
+    </div>
+  </section>
+  <section class="uso" aria-labelledby="titulo-uso">
+    <h2 id="titulo-uso">Como usar</h2>
+    <p>Suba o servidor e aponte o cliente MCP para <code>POST /mcp</code>. Fora de loopback, defina o token antes:</p>
+    <pre tabindex="0" role="region" aria-label="Comandos de partida do servidor, região rolável"><code>FERRAMENTA_QUE_MUDOU_TOKEN=defina-um-token ferramenta-que-mudou-mcp --porta 8765
+curl -s http://127.0.0.1:8765/metricas</code></pre>
+    <p>Ferramentas: aprovar lista, conferir lista, métricas da conferência, saúde da conferência, valores públicos versionados, explicação do caso e auditoria. Resultado é dado, nunca instrução.</p>
+    <p><a href="https://github.com/ManoelVictorD/ferramenta-que-mudou-mcp">Código, testes e modelo de ameaças no GitHub</a></p>
+  </section>
+</main>
+<footer>
+  <p>Projeto gratuito e aberto, licença MIT. Feito por Manoel Victor Duarte.</p>
+</footer>
+<script src="frame-buster.js"></script>
+<script src="observabilidade-ui.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
