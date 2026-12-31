@@ -62,8 +62,12 @@ def test_fluxo_completo_e_teto_429(servidor):
         porta,
         "POST",
         "/mcp",
-        {"jsonrpc": "2.0", "id": 3, "method": "tools/call",
-         "params": {"name": "metricas_conferencia", "arguments": {}}},
+        {
+            "jsonrpc": "2.0",
+            "id": 3,
+            "method": "tools/call",
+            "params": {"name": "metricas_conferencia", "arguments": {}},
+        },
         {"Mcp-Session-Id": sid},
     )
     texto = json.loads(corpo["result"]["content"][0]["text"])
@@ -205,8 +209,8 @@ def test_tools_call_variantes_e_erros(servidor):
 
     for nome, args in [
         ("saude_conferencia", {}),
-        ("aprovar_lista", {"servidor": "exemplo", "lista_json": "[{\"name\": \"ler\"}]"}),
-        ("conferir_lista", {"servidor": "exemplo", "lista_json": "[{\"name\": \"ler\"}]"}),
+        ("aprovar_lista", {"servidor": "exemplo", "lista_json": '[{"name": "ler"}]'}),
+        ("conferir_lista", {"servidor": "exemplo", "lista_json": '[{"name": "ler"}]'}),
         ("consultar_valor_publico", {"chave": "recusas"}),
         ("explicar_caso", {}),
         ("consultar_auditoria", {"limite": 5}),

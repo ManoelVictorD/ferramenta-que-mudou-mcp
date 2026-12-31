@@ -78,12 +78,8 @@ def comparar(aprovada: Any, atual: Any) -> dict[str, Any]:
     mapa_atual = {f["name"]: impressao_ferramenta(f) for f in lista_atual}
     novas = sorted(set(mapa_atual) - set(mapa_aprovada))
     removidas = sorted(set(mapa_aprovada) - set(mapa_atual))
-    alteradas = sorted(
-        nome for nome in set(mapa_aprovada) & set(mapa_atual) if mapa_aprovada[nome] != mapa_atual[nome]
-    )
-    iguais = sorted(
-        nome for nome in set(mapa_aprovada) & set(mapa_atual) if mapa_aprovada[nome] == mapa_atual[nome]
-    )
+    alteradas = sorted(nome for nome in set(mapa_aprovada) & set(mapa_atual) if mapa_aprovada[nome] != mapa_atual[nome])
+    iguais = sorted(nome for nome in set(mapa_aprovada) & set(mapa_atual) if mapa_aprovada[nome] == mapa_atual[nome])
     mudou = bool(novas or removidas or alteradas)
     return {
         "mudou": mudou,
@@ -97,7 +93,9 @@ def comparar(aprovada: Any, atual: Any) -> dict[str, Any]:
         "veredito": (
             "bloquear ferramenta nova ou alterada ate nova aprovacao"
             if novas or alteradas
-            else "lista igual a aprovada" if not removidas else "ferramenta removida: conferir se era esperada"
+            else "lista igual a aprovada"
+            if not removidas
+            else "ferramenta removida: conferir se era esperada"
         ),
     }
 

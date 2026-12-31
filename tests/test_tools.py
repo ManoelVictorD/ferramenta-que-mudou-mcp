@@ -133,8 +133,10 @@ def test_limite_de_chamadas_e_texto():
     with pytest.raises(ValueError):
         validar_texto(123)  # type: ignore[arg-type]
 
+
 def test_conferencia_ramos_restantes():
     from ferramenta_que_mudou_mcp.conferencia import impressao_ferramenta, normalizar_lista
+
     assert normalizar_lista({"tools": [{"nome": "b"}, {"nome": "a"}]})[0]["name"] == "a"
     assert normalizar_lista({"ferramentas": [{"name": "x", "schema": {"type": "object"}}]})[0]["inputSchema"]
     assert len(impressao_ferramenta({"name": "x"})) == 64
