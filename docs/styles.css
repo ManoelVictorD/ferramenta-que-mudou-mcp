@@ -114,7 +114,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
 }
 button:active { transform: translateY(1px); }
 button:disabled { opacity: 0.55; cursor: not-allowed; }
-/* Branco sobre --selo (#b7791f) = 3,64:1, abaixo do AA; --selo-escuro = 6,64:1. */
+/* Branco sobre --selo = 3,64:1, abaixo do AA; sobre --selo-escuro = 6,64:1. */
 button.principal { background: var(--selo-escuro); border-color: var(--selo-escuro); color: #fff; }
 .veredito { margin-top: var(--espaco-3); border-radius: var(--raio); padding: var(--espaco-2); border: 2px solid var(--linha); background: var(--tinta); }
 .veredito strong { font-size: 1.2rem; }
