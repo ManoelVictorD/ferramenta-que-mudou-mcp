@@ -98,7 +98,10 @@ main > section { min-width: 0; }
 input, select {
   font: inherit; min-height: var(--toque); padding: var(--espaco-1) var(--espaco-2); border-radius: var(--raio-campo);
   border: 1.5px solid var(--linha); background: var(--papel); color: var(--texto);
+  /* Largura intrinseca da opcao mais longa nao pode estourar 320px. */
+  width: 100%; max-width: 100%; min-width: 0;
 }
+.controles label { min-width: 0; }
 button {
   font: inherit; cursor: pointer; border-radius: var(--raio-pilula); min-height: var(--toque);
   border: 1.5px solid var(--linha); background: transparent; color: inherit;
@@ -111,7 +114,8 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
 }
 button:active { transform: translateY(1px); }
 button:disabled { opacity: 0.55; cursor: not-allowed; }
-button.principal { background: var(--selo); border-color: var(--selo-escuro); color: #fff; }
+/* Branco sobre --selo (#b7791f) = 3,64:1, abaixo do AA; --selo-escuro = 6,64:1. */
+button.principal { background: var(--selo-escuro); border-color: var(--selo-escuro); color: #fff; }
 .veredito { margin-top: var(--espaco-3); border-radius: var(--raio); padding: var(--espaco-2); border: 2px solid var(--linha); background: var(--tinta); }
 .veredito strong { font-size: 1.2rem; }
 .veredito p { margin: 0.3rem 0 0; }
@@ -136,7 +140,8 @@ pre {
   max-width: 100%; background: var(--tinta); color: var(--papel); padding: var(--espaco-2);
   border-radius: var(--raio); overflow-x: auto; font-family: var(--fonte-codigo); font-size: 0.9rem;
 }
-code { font-family: var(--fonte-codigo); }
+code { font-family: var(--fonte-codigo); overflow-wrap: anywhere; }
+pre code { overflow-wrap: normal; }
 a { color: var(--selo-escuro); font-weight: 700; }
 footer { padding: 0 var(--espaco-3) var(--espaco-4); color: var(--texto-suave); }
 @media (max-width: 640px) {
